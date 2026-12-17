@@ -78,7 +78,7 @@ dialog button{background:var(--bg);color:#fff;margin-top:14px}
   <div>
     <h1 id="title">Irish crossword</h1>
     <p id="made" class="made"></p>
-    <p>Irish pop culture and history, from the Late Late to the Liberator. Wrong letters turn red, finished words turn gold, and your progress saves in this browser.</p>
+    <p>Irish pop culture and history, from the Late Late to the Liberator. Finished words turn gold, or show red letters where they are wrong, and your progress saves in this browser.</p>
   </div>
   <div class="stats">
     <label class="stat"><span>Puzzle</span><br><select id="pick" aria-label="Choose puzzle"></select></label>
@@ -101,218 +101,416 @@ dialog button{background:var(--bg);color:#fff;margin-top:14px}
     <div><h2>Down</h2><ol id="down"></ol></div>
   </section>
 </main>
-<p class="note">Type to fill, arrow keys to move, Space or a second click to switch direction, Tab for the next clue, Backspace to delete. A wrong letter turns red as soon as you type it, and a word turns gold once every letter is right. Numbers in brackets show word lengths.</p>
+<p class="note">Type to fill, arrow keys to move, Space or a second click to switch direction, Tab for the next clue, Backspace to delete. When every square of a word is filled, any wrong letters turn red, and the word turns gold once every letter is right. Numbers in brackets show word lengths.</p>
 <input id="ki" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Type answer">
 <dialog id="dlg"><h3 id="dh"></h3><p id="dp"></p><button id="dok">Lovely, thanks</button></dialog>
 <dialog id="cfm"><h3 id="ch">Are you sure?</h3><p id="cp"></p><div style="display:flex;gap:8px"><button id="cyes">Yes</button><button id="cno" style="background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor">Cancel</button></div></dialog>
 <div id="toast" role="status"></div>
-<!-- PUZZLES START: add new puzzles inside the square brackets below. See README.md. -->
+<!-- PUZZLES START: newest puzzle first. Add new puzzles inside the square brackets below. See README.md. -->
 <script type="application/json" id="puzzles">[
-{
- "id": "irish-mix-1",
- "title": "Craic and Chronicles",
- "made": "2026-12-17",
- "rows": 19,
- "cols": 19,
- "entries": [
-  {
-   "answer": "CRANBERRIES",
-   "clue": "Limerick band behind \"Zombie\" and \"Linger\"",
-   "row": 9,
-   "col": 4,
-   "dir": "across"
-  },
-  {
-   "answer": "CELTIC TIGER",
-   "clue": "Nickname for Ireland's boom from the mid-1990s to the late 2000s",
-   "row": 8,
-   "col": 9,
-   "dir": "down"
-  },
-  {
-   "answer": "NORMAL PEOPLE",
-   "clue": "Sally Rooney novel adapted with Paul Mescal in 2020",
-   "row": 5,
-   "col": 6,
-   "dir": "down"
-  },
-  {
-   "answer": "WESTLIFE",
-   "clue": "Sligo boy band with fourteen UK number ones",
-   "row": 4,
-   "col": 12,
-   "dir": "down"
-  },
-  {
-   "answer": "OCONNELL",
-   "clue": "Daniel ___, 'The Liberator' who won Catholic Emancipation in 1829",
-   "row": 5,
-   "col": 3,
-   "dir": "across"
-  },
-  {
-   "answer": "RIVERDANCE",
-   "clue": "Show born as the interval act of Eurovision 1994 in Dublin",
-   "row": 18,
-   "col": 9,
-   "dir": "across"
-  },
-  {
-   "answer": "FATHER TED",
-   "clue": "Sitcom set in the parochial house on Craggy Island",
-   "row": 7,
-   "col": 10,
-   "dir": "across"
-  },
-  {
-   "answer": "SKELLIG",
-   "clue": "___ Michael, the Kerry island seen in the Star Wars sequels",
-   "row": 12,
-   "col": 4,
-   "dir": "across"
-  },
-  {
-   "answer": "DERRY GIRLS",
-   "clue": "Channel 4 comedy about teenagers in 1990s Northern Ireland",
-   "row": 7,
-   "col": 18,
-   "dir": "down"
-  },
-  {
-   "answer": "CILLIAN",
-   "clue": "___ Murphy, Best Actor Oscar winner for \"Oppenheimer\"",
-   "row": 15,
-   "col": 8,
-   "dir": "across"
-  },
-  {
-   "answer": "ROBINSON",
-   "clue": "Mary ___, elected Ireland's first woman President in 1990",
-   "row": 11,
-   "col": 16,
-   "dir": "down"
-  },
-  {
-   "answer": "PARNELL",
-   "clue": "Charles Stewart ___, the 'uncrowned king of Ireland'",
-   "row": 1,
-   "col": 8,
-   "dir": "down"
-  },
-  {
-   "answer": "GUINNESS",
-   "clue": "Arthur ___, who signed a 9,000-year lease on St James's Gate in 1759",
-   "row": 2,
-   "col": 14,
-   "dir": "down"
-  },
-  {
-   "answer": "SAOIRSE",
-   "clue": "___ Ronan, star of \"Brooklyn\" and \"Lady Bird\"",
-   "row": 3,
-   "col": 4,
-   "dir": "across"
-  },
-  {
-   "answer": "SLIOTAR",
-   "clue": "Ball used in hurling",
-   "row": 7,
-   "col": 0,
-   "dir": "across"
-  },
-  {
-   "answer": "WILDE",
-   "clue": "Oscar ___, author of \"The Importance of Being Earnest\"",
-   "row": 14,
-   "col": 12,
-   "dir": "down"
-  },
-  {
-   "answer": "GAY BYRNE",
-   "clue": "First host of The Late Late Show, from 1962 to 1999",
-   "row": 0,
-   "col": 17,
-   "dir": "down"
-  },
-  {
-   "answer": "TITANIC",
-   "clue": "Liner built at Harland and Wolff in Belfast",
-   "row": 6,
-   "col": 2,
-   "dir": "down"
-  },
-  {
-   "answer": "HEANEY",
-   "clue": "Poet of \"Digging\" who won the 1995 Nobel Prize",
-   "row": 16,
-   "col": 2,
-   "dir": "across"
-  },
-  {
-   "answer": "SAMHAIN",
-   "clue": "Old Gaelic festival marking summer's end, the root of Halloween",
-   "row": 12,
-   "col": 4,
-   "dir": "down"
-  },
-  {
-   "answer": "COLLINS",
-   "clue": "Michael ___, the 'Big Fellow' killed at Béal na Bláth in 1922",
-   "row": 1,
-   "col": 0,
-   "dir": "down"
-  },
-  {
-   "answer": "KEANE",
-   "clue": "Roy ___, sent home from the 2002 World Cup squad after the Saipan row",
-   "row": 18,
-   "col": 1,
-   "dir": "across"
-  },
-  {
-   "answer": "DANA",
-   "clue": "Derry-raised singer who won Eurovision in 1970 with \"All Kinds of Everything\"",
-   "row": 0,
-   "col": 5,
-   "dir": "down"
-  },
-  {
-   "answer": "BOYNE",
-   "clue": "River that gave its name to a 1690 battle",
-   "row": 12,
-   "col": 14,
-   "dir": "down"
-  },
-  {
-   "answer": "PEARSE",
-   "clue": "Patrick ___, who read the Proclamation outside the GPO in 1916",
-   "row": 1,
-   "col": 8,
-   "dir": "across"
-  },
-  {
-   "answer": "BONO",
-   "clue": "U2 frontman born Paul Hewson in Dublin",
-   "row": 10,
-   "col": 0,
-   "dir": "across"
-  },
-  {
-   "answer": "ENYA",
-   "clue": "Gweedore-born singer of 1988 hit \"Orinoco Flow\"",
-   "row": 1,
-   "col": 2,
-   "dir": "across"
-  },
-  {
-   "answer": "YEATS",
-   "clue": "W.B. ___, poet and 1923 Nobel laureate",
-   "row": 0,
-   "col": 2,
-   "dir": "down"
-  }
- ]
-}
+ {
+  "id": "christmas-80s-90s-b",
+  "title": "Christmas in the 80s and 90s",
+  "made": "2026-12-18",
+  "rows": 21,
+  "cols": 21,
+  "entries": [
+   {
+    "answer": "QUALITY STREET",
+    "clue": "Tin that's home to The Purple One",
+    "row": 10,
+    "col": 4,
+    "dir": "across"
+   },
+   {
+    "answer": "MIDNIGHT MASS",
+    "clue": "Christmas Eve service at the stroke of twelve",
+    "row": 3,
+    "col": 12,
+    "dir": "down"
+   },
+   {
+    "answer": "LIGHTYEAR",
+    "clue": "Space ranger whose action figures were near impossible to find at Christmas 1996",
+    "row": 4,
+    "col": 14,
+    "dir": "down"
+   },
+   {
+    "answer": "CABBAGE PATCH",
+    "clue": "Dolls 'born' in a garden, each with a birth certificate, that sparked 1983's shop scrums",
+    "row": 1,
+    "col": 9,
+    "dir": "down"
+   },
+   {
+    "answer": "LAST CHRISTMAS",
+    "clue": "1984 hit that only reached number one in Ireland in December 2022",
+    "row": 14,
+    "col": 4,
+    "dir": "across"
+   },
+   {
+    "answer": "FAIRYTALE",
+    "clue": "Kind of story told in a 1987 festive duet that opens in a drunk tank",
+    "row": 12,
+    "col": 11,
+    "dir": "across"
+   },
+   {
+    "answer": "WREN BOYS",
+    "clue": "Door-to-door musicians who once carried a small bird around on 26 December",
+    "row": 10,
+    "col": 19,
+    "dir": "down"
+   },
+   {
+    "answer": "DEMPSEY",
+    "clue": "Ian ___, whose Den moved to Network 2 in 1988",
+    "row": 16,
+    "col": 13,
+    "dir": "across"
+   },
+   {
+    "answer": "NAKATOMI",
+    "clue": "Plaza under siege on Christmas Eve in a 1988 action film",
+    "row": 13,
+    "col": 5,
+    "dir": "down"
+   },
+   {
+    "answer": "CHRISTMASSY",
+    "clue": "Like Ted, in a Craggy Island special first shown on Christmas Eve 1996",
+    "row": 1,
+    "col": 9,
+    "dir": "across"
+   },
+   {
+    "answer": "TAMAGOTCHI",
+    "clue": "Egg-shaped digital pet that died if you forgot to feed it",
+    "row": 18,
+    "col": 0,
+    "dir": "across"
+   },
+   {
+    "answer": "TOY SHOW",
+    "clue": "Late Late special that first got a whole night to itself in December 1975",
+    "row": 8,
+    "col": 14,
+    "dir": "across"
+   },
+   {
+    "answer": "MRS DOYLE",
+    "clue": "Craggy Island housekeeper who would never take no for an answer about tea",
+    "row": 7,
+    "col": 2,
+    "dir": "across"
+   },
+   {
+    "answer": "STEPHENS",
+    "clue": "Saint whose feast day sends the wren around the houses",
+    "row": 1,
+    "col": 17,
+    "dir": "down"
+   },
+   {
+    "answer": "BAND AID",
+    "clue": "1984 supergroup that wondered whether others knew what time of year it was",
+    "row": 14,
+    "col": 1,
+    "dir": "down"
+   },
+   {
+    "answer": "POGUES",
+    "clue": "London-Irish band whose festive duet topped the Irish chart again in December 2023",
+    "row": 2,
+    "col": 4,
+    "dir": "down"
+   },
+   {
+    "answer": "KEVIN",
+    "clue": "The one who wasn't on the plane in 1990",
+    "row": 6,
+    "col": 16,
+    "dir": "across"
+   },
+   {
+    "answer": "SNOWMAN",
+    "clue": "He went walking in the air in a 1982 Christmas cartoon",
+    "row": 5,
+    "col": 6,
+    "dir": "down"
+   },
+   {
+    "answer": "MACGOWAN",
+    "clue": "Singer whose death in 2023 sent his 1987 Christmas duet back to number one",
+    "row": 3,
+    "col": 0,
+    "dir": "across"
+   },
+   {
+    "answer": "NOLLAIG",
+    "clue": "Irish word for Christmas, as in the women's one on 6 January",
+    "row": 16,
+    "col": 1,
+    "dir": "across"
+   },
+   {
+    "answer": "GREMLINS",
+    "clue": "1984 film whose rules were no water, no bright light and no food after midnight",
+    "row": 0,
+    "col": 0,
+    "dir": "down"
+   },
+   {
+    "answer": "GAME BOY",
+    "clue": "Grey Nintendo handheld that reached European shops in September 1990",
+    "row": 5,
+    "col": 2,
+    "dir": "down"
+   },
+   {
+    "answer": "DUSTIN",
+    "clue": "Northside builder of a bird who was spared the oven in December 1989",
+    "row": 20,
+    "col": 1,
+    "dir": "across"
+   },
+   {
+    "answer": "GELDOF",
+    "clue": "Boomtown Rats frontman who co-wrote a 1984 charity single with Midge Ure",
+    "row": 0,
+    "col": 0,
+    "dir": "across"
+   },
+   {
+    "answer": "PARIS",
+    "clue": "Where the McCallisters flew for Christmas in 1990, one short",
+    "row": 16,
+    "col": 16,
+    "dir": "down"
+   },
+   {
+    "answer": "BYRNE",
+    "clue": "Host who handed The Late Late Show over to Pat Kenny in 1999",
+    "row": 0,
+    "col": 7,
+    "dir": "down"
+   },
+   {
+    "answer": "RTE GUIDE",
+    "clue": "Magazine circled in biro to plan the festive viewing",
+    "row": 19,
+    "col": 11,
+    "dir": "across"
+   }
+  ]
+ },
+ {
+  "id": "irish-mix-1",
+  "title": "Craic and Chronicles",
+  "made": "2026-12-17",
+  "rows": 19,
+  "cols": 19,
+  "entries": [
+   {
+    "answer": "CRANBERRIES",
+    "clue": "Limerick band behind \"Zombie\" and \"Linger\"",
+    "row": 9,
+    "col": 4,
+    "dir": "across"
+   },
+   {
+    "answer": "CELTIC TIGER",
+    "clue": "Nickname for Ireland's boom from the mid-1990s to the late 2000s",
+    "row": 8,
+    "col": 9,
+    "dir": "down"
+   },
+   {
+    "answer": "NORMAL PEOPLE",
+    "clue": "Sally Rooney novel adapted with Paul Mescal in 2020",
+    "row": 5,
+    "col": 6,
+    "dir": "down"
+   },
+   {
+    "answer": "WESTLIFE",
+    "clue": "Sligo boy band with fourteen UK number ones",
+    "row": 4,
+    "col": 12,
+    "dir": "down"
+   },
+   {
+    "answer": "OCONNELL",
+    "clue": "Daniel ___, 'The Liberator' who won Catholic Emancipation in 1829",
+    "row": 5,
+    "col": 3,
+    "dir": "across"
+   },
+   {
+    "answer": "RIVERDANCE",
+    "clue": "Show born as the interval act of Eurovision 1994 in Dublin",
+    "row": 18,
+    "col": 9,
+    "dir": "across"
+   },
+   {
+    "answer": "FATHER TED",
+    "clue": "Sitcom set in the parochial house on Craggy Island",
+    "row": 7,
+    "col": 10,
+    "dir": "across"
+   },
+   {
+    "answer": "SKELLIG",
+    "clue": "___ Michael, the Kerry island seen in the Star Wars sequels",
+    "row": 12,
+    "col": 4,
+    "dir": "across"
+   },
+   {
+    "answer": "DERRY GIRLS",
+    "clue": "Channel 4 comedy about teenagers in 1990s Northern Ireland",
+    "row": 7,
+    "col": 18,
+    "dir": "down"
+   },
+   {
+    "answer": "CILLIAN",
+    "clue": "___ Murphy, Best Actor Oscar winner for \"Oppenheimer\"",
+    "row": 15,
+    "col": 8,
+    "dir": "across"
+   },
+   {
+    "answer": "ROBINSON",
+    "clue": "Mary ___, elected Ireland's first woman President in 1990",
+    "row": 11,
+    "col": 16,
+    "dir": "down"
+   },
+   {
+    "answer": "PARNELL",
+    "clue": "Charles Stewart ___, the 'uncrowned king of Ireland'",
+    "row": 1,
+    "col": 8,
+    "dir": "down"
+   },
+   {
+    "answer": "GUINNESS",
+    "clue": "Arthur ___, who signed a 9,000-year lease on St James's Gate in 1759",
+    "row": 2,
+    "col": 14,
+    "dir": "down"
+   },
+   {
+    "answer": "SAOIRSE",
+    "clue": "___ Ronan, star of \"Brooklyn\" and \"Lady Bird\"",
+    "row": 3,
+    "col": 4,
+    "dir": "across"
+   },
+   {
+    "answer": "SLIOTAR",
+    "clue": "Ball used in hurling",
+    "row": 7,
+    "col": 0,
+    "dir": "across"
+   },
+   {
+    "answer": "WILDE",
+    "clue": "Oscar ___, author of \"The Importance of Being Earnest\"",
+    "row": 14,
+    "col": 12,
+    "dir": "down"
+   },
+   {
+    "answer": "GAY BYRNE",
+    "clue": "First host of The Late Late Show, from 1962 to 1999",
+    "row": 0,
+    "col": 17,
+    "dir": "down"
+   },
+   {
+    "answer": "TITANIC",
+    "clue": "Liner built at Harland and Wolff in Belfast",
+    "row": 6,
+    "col": 2,
+    "dir": "down"
+   },
+   {
+    "answer": "HEANEY",
+    "clue": "Poet of \"Digging\" who won the 1995 Nobel Prize",
+    "row": 16,
+    "col": 2,
+    "dir": "across"
+   },
+   {
+    "answer": "SAMHAIN",
+    "clue": "Old Gaelic festival marking summer's end, the root of Halloween",
+    "row": 12,
+    "col": 4,
+    "dir": "down"
+   },
+   {
+    "answer": "COLLINS",
+    "clue": "Michael ___, the 'Big Fellow' killed at Béal na Bláth in 1922",
+    "row": 1,
+    "col": 0,
+    "dir": "down"
+   },
+   {
+    "answer": "KEANE",
+    "clue": "Roy ___, sent home from the 2002 World Cup squad after the Saipan row",
+    "row": 18,
+    "col": 1,
+    "dir": "across"
+   },
+   {
+    "answer": "DANA",
+    "clue": "Derry-raised singer who won Eurovision in 1970 with \"All Kinds of Everything\"",
+    "row": 0,
+    "col": 5,
+    "dir": "down"
+   },
+   {
+    "answer": "BOYNE",
+    "clue": "River that gave its name to a 1690 battle",
+    "row": 12,
+    "col": 14,
+    "dir": "down"
+   },
+   {
+    "answer": "PEARSE",
+    "clue": "Patrick ___, who read the Proclamation outside the GPO in 1916",
+    "row": 1,
+    "col": 8,
+    "dir": "across"
+   },
+   {
+    "answer": "BONO",
+    "clue": "U2 frontman born Paul Hewson in Dublin",
+    "row": 10,
+    "col": 0,
+    "dir": "across"
+   },
+   {
+    "answer": "ENYA",
+    "clue": "Gweedore-born singer of 1988 hit \"Orinoco Flow\"",
+    "row": 1,
+    "col": 2,
+    "dir": "across"
+   },
+   {
+    "answer": "YEATS",
+    "clue": "W.B. ___, poet and 1923 Nobel laureate",
+    "row": 0,
+    "col": 2,
+    "dir": "down"
+   }
+  ]
+ }
 ]</script>
 <!-- PUZZLES END -->
 <script>
@@ -377,13 +575,14 @@ const curWord = () => cellWord(curJ(), cur.dir);
 
 function render(){
   const els = $('grid').children, w = curWord(), wset = new Set(w ? w.idx : []), j0 = curJ();
-  const rev = new Set(S.rev), gold = new Set();
+  const rev = new Set(S.rev), gold = new Set(), full = new Set();
+  words.forEach(ww => { if (ww.idx.every(k => S.v[k])) ww.idx.forEach(k => full.add(k)); });
   words.forEach(ww => { if (ww.idx.every(k => S.v[k] === cells[k].sol)) ww.idx.forEach(k => gold.add(k)); });
   for (let j = 0; j < cells.length; j++){
     if (!cells[j]) continue;
     const el = els[j];
     el.lastChild.textContent = S.v[j];
-    el.className = 'c' + (wset.has(j) ? ' w' : '') + (j === j0 ? ' s' : '') + (S.v[j] && S.v[j] !== cells[j].sol ? ' x' : gold.has(j) ? ' g' : '') + (rev.has(j) ? ' r' : '');
+    el.className = 'c' + (wset.has(j) ? ' w' : '') + (j === j0 ? ' s' : '') + (S.v[j] && S.v[j] !== cells[j].sol && full.has(j) ? ' x' : gold.has(j) ? ' g' : '') + (rev.has(j) ? ' r' : '');
   }
   document.querySelectorAll('.clues li').forEach(li => {
     const ww = words[+li.dataset.i];
@@ -528,8 +727,11 @@ $('pick').onchange = e => { build(PUZZLES.find(p => p.id === e.target.value)); p
 setInterval(() => { if (P && !S.done && document.visibilityState === 'visible' && document.hasFocus()){ S.secs++; showTime(); if (S.secs % 10 === 0){ lsSet(KEY + P.id, {...S, cur}); } } }, 1000);
 addEventListener('pagehide', () => { if (P){ lsSet(KEY + P.id, {...S, cur}); } });
 
-const last = lsGet(KEY + 'last');
-const start = PUZZLES.find(p => p.id === last) || PUZZLES[0];
+// Newest puzzle goes first in the list. It opens automatically the first time it appears; after that, the last one played opens.
+const last = lsGet(KEY + 'last'), seen = lsGet(KEY + 'seen') || [];
+const fresh = PUZZLES.find(p => !seen.includes(p.id) && !lsGet(KEY + p.id));
+const start = (seen.length || last ? fresh : null) || PUZZLES.find(p => p.id === last) || PUZZLES[0];
+lsSet(KEY + 'seen', PUZZLES.map(p => p.id));
 $('pick').value = start.id;
 build(start);
 window.claude?.hot?.snapshot?.(() => ({id: P.id, S, cur}));
